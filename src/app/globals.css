@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #3D1366;
+  --color-primary-dark: #2D0F52;
+  --color-secondary: #5B21B6;
+  --color-secondary-light: #7C3AED;
+  --color-accent: #D4AF37;
+  --color-accent-dark: #B8941E;
+
+  --color-background: #FFFFFF;
+  --color-background-alt: #F8FAFC;
+  --color-background-dark: #111827;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-text-light: #F8FAFC;
+
+  --color-border-light: #E2E8F0;
+  --color-border-medium: #CBD5E1;
+
+  --color-success: #059669;
+  --color-error: #DC2626;
+  --color-warning: #D97706;
+  --color-info: #2563EB;
+
+  --color-whatsapp: #25D366;
+  --color-phone: #10B981;
+
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-heading: Manrope, system-ui, -apple-system, sans-serif;
+
+  --container-max: 1280px;
+  --container-narrow: 896px;
+  --container-padding-desktop: 80px;
+  --container-padding-mobile: 16px;
+  --grid-gutter: 24px;
+  --grid-columns: 12;
+}
+
+@layer base {
+  *, *::before, *::after {
+    border-color: var(--color-border-light);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+  }
+
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .container-max {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+  }
+
+  .container-narrow {
+    max-width: var(--container-narrow);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+  }
+
+  .text-display-xl {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .text-display-l {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h1 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h2 {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .text-h4 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  .text-body-large {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .text-body {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .text-body-small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .text-caption {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .text-stat {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  @media (width >= 768px) {
+    .container-max {
+      padding-left: var(--container-padding-desktop);
+      padding-right: var(--container-padding-desktop);
+    }
+
+    .container-narrow {
+      padding-left: var(--container-padding-desktop);
+      padding-right: var(--container-padding-desktop);
+    }
+
+    .text-display-xl {
+      font-size: 72px;
+    }
+
+    .text-display-l {
+      font-size: 60px;
+    }
+
+    .text-h1 {
+      font-size: 48px;
+    }
+
+    .text-h2 {
+      font-size: 36px;
+    }
+
+    .text-h3 {
+      font-size: 28px;
+    }
+
+    .text-h4 {
+      font-size: 20px;
+    }
+
+    .text-body-large {
+      font-size: 18px;
+    }
+
+    .text-body {
+      font-size: 16px;
+    }
+  }
+}
