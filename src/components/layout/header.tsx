@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Menu, Phone, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
+import { SearchInput } from '@/components/search/search-input'
 import { mainNavItems } from '@/data/navigation'
 import { siteConfig } from '@/constants/site'
 import { MobileDrawer } from './mobile-drawer'
@@ -133,7 +134,7 @@ export function Header() {
               ))}
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1">
               <div className="hidden lg:flex items-center gap-2">
                 <Button variant="whatsapp" size="sm" asChild>
                   <a href={`https://wa.me/2348032114496`} target="_blank" rel="noopener noreferrer">
@@ -144,6 +145,8 @@ export function Header() {
                   <Link href="/request-quote">Get Quote</Link>
                 </Button>
               </div>
+
+              <SearchInput />
 
               <button
                 className="lg:hidden p-2 rounded-lg hover:bg-background-alt transition-colors"
