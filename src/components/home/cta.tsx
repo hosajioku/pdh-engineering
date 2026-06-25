@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import { ArrowRight, MessageCircle } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
+import { siteConfig } from '@/constants/site'
 
 export function CTA() {
   return (
@@ -27,10 +28,8 @@ export function CTA() {
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="lg" variant="outline" asChild>
-              <a
-                href="tel:08032114496"
-              >
-                Call {`0803 211 4496`}
+              <a href={`tel:${siteConfig.phone}`}>
+                Call {siteConfig.phoneDisplay}
               </a>
             </Button>
             <Button size="lg" asChild>
@@ -44,7 +43,7 @@ export function CTA() {
           <p className="mt-6 text-caption text-text-light/60">
             Or reach us on{' '}
             <a
-              href="https://wa.me/2348032114496"
+              href={`https://wa.me/2348032114496`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-accent hover:text-accent-dark underline transition-colors"

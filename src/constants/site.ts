@@ -20,6 +20,7 @@ export const siteConfig: SiteConfig = {
   },
   social: {
     facebook: 'https://www.facebook.com/share/1Gt7qGAqiS/',
+    linkedin: 'https://www.linkedin.com/company/pdh-engineering-limited',
   },
   hours: 'Mon – Sat: 8:00 AM – 6:00 PM',
   founded: 2012,
@@ -41,7 +42,7 @@ export const siteConfig: SiteConfig = {
       'inverter installation Lagos',
       'fire alarm installation Nigeria',
     ],
-    ogImage: '/images/og-default.jpg',
+    ogImage: '/images/og-default.svg',
   },
 }
 

@@ -14,6 +14,16 @@ export const metadata: Metadata = {
   title: 'About Us',
   description:
     'Learn about PDH Engineering Limited — 14+ years of engineering excellence in solar energy, UPS systems, electrical contracting, and data centre infrastructure across Nigeria.',
+  openGraph: {
+    title: 'About Us | PDH Engineering Limited',
+    description:
+      'Learn about PDH Engineering Limited — 14+ years of engineering excellence in solar energy, UPS systems, electrical contracting, and data centre infrastructure across Nigeria.',
+  },
+  twitter: {
+    title: 'About Us | PDH Engineering Limited',
+    description:
+      'Learn about PDH Engineering Limited — 14+ years of engineering excellence in solar energy, UPS systems, electrical contracting, and data centre infrastructure across Nigeria.',
+  },
 }
 
 export default function AboutPage() {

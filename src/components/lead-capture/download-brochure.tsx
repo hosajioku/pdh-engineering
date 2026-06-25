@@ -13,12 +13,13 @@ export function DownloadBrochure() {
           <p className="text-body text-text-secondary text-sm mb-3">
             Learn more about PDH Engineering — our services, projects, and capabilities in one comprehensive document.
           </p>
-          <Button variant="primary" size="sm" asChild>
-            <a href="/resources/downloads">
-              <Download className="size-4" />
-              Download PDF
-            </a>
+          <Button variant="primary" size="sm">
+            <Download className="size-4" />
+            Download PDF
           </Button>
+          <p className="text-caption text-text-secondary/60 mt-2">
+            Brochure coming soon — check back shortly.
+          </p>
         </div>
       </div>
     </div>

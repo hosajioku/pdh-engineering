@@ -10,6 +10,16 @@ export const metadata: Metadata = {
   title: 'Projects',
   description:
     'Explore our portfolio of engineering projects — solar installations, electrical contracting, fire alarm systems, CCTV, smart home automation, and industrial electrical work.',
+  openGraph: {
+    title: 'Projects | PDH Engineering Limited',
+    description:
+      'Explore our portfolio of engineering projects — solar installations, electrical contracting, fire alarm systems, CCTV, smart home automation, and industrial electrical work.',
+  },
+  twitter: {
+    title: 'Projects | PDH Engineering Limited',
+    description:
+      'Explore our portfolio of engineering projects — solar installations, electrical contracting, fire alarm systems, CCTV, smart home automation, and industrial electrical work.',
+  },
 }
 
 export default function ProjectsPage() {

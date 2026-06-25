@@ -10,6 +10,16 @@ export const metadata: Metadata = {
   title: 'Services',
   description:
     'Comprehensive engineering services — electrical engineering, solar energy systems, CCTV, fire alarm, access control, smart home automation, industrial installations, and maintenance.',
+  openGraph: {
+    title: 'Services | PDH Engineering Limited',
+    description:
+      'Comprehensive engineering services — electrical engineering, solar energy systems, CCTV, fire alarm, access control, smart home automation, industrial installations, and maintenance.',
+  },
+  twitter: {
+    title: 'Services | PDH Engineering Limited',
+    description:
+      'Comprehensive engineering services — electrical engineering, solar energy systems, CCTV, fire alarm, access control, smart home automation, industrial installations, and maintenance.',
+  },
 }
 
 export default function ServicesPage() {

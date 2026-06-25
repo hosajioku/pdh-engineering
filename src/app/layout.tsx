@@ -33,11 +33,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_NG',
     siteName: siteConfig.name,
+    url: 'https://pdhengineeringlimited.com',
+    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
+    images: [siteConfig.seo.ogImage],
   },
   robots: {
     index: true,
@@ -79,8 +82,46 @@ export default function RootLayout({
         <link rel="canonical" href="https://pdhengineeringlimited.com" />
       </head>
       <body className="min-h-full flex flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': ['Organization', 'LocalBusiness'],
+              '@id': 'https://pdhengineeringlimited.com',
+              name: siteConfig.name,
+              description: siteConfig.description,
+              url: 'https://pdhengineeringlimited.com',
+              telephone: siteConfig.phone,
+              email: siteConfig.email,
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: siteConfig.address.street,
+                addressLocality: siteConfig.address.area,
+                addressRegion: siteConfig.address.state,
+                addressCountry: siteConfig.address.country,
+              },
+              foundingDate: '2012',
+              founder: {
+                '@type': 'Person',
+                name: 'Engr. Patrick D. Harry',
+              },
+              areaServed: 'Nigeria',
+              sameAs: [
+                siteConfig.social.facebook,
+                siteConfig.social.linkedin,
+              ].filter(Boolean),
+            }),
+          }}
+        />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+        >
+          Skip to main content
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1">{children}</main>
         <Footer />
         <MobileBottomBar />
         <StickyLeadWidgets />

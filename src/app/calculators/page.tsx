@@ -8,6 +8,14 @@ import { Container } from '@/components/ui/container'
 export const metadata: Metadata = {
   title: 'Calculators',
   description: 'Free engineering calculators — estimate solar system size, UPS capacity, battery backup, and electrical load for your project.',
+  openGraph: {
+    title: 'Calculators | PDH Engineering Limited',
+    description: 'Free engineering calculators — estimate solar system size, UPS capacity, battery backup, and electrical load for your project.',
+  },
+  twitter: {
+    title: 'Calculators | PDH Engineering Limited',
+    description: 'Free engineering calculators — estimate solar system size, UPS capacity, battery backup, and electrical load for your project.',
+  },
 }
 
 const calculators = [

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Calculator, Plus, Trash2 } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 interface Appliance {
   name: string
@@ -151,13 +152,10 @@ export function LoadCalculator() {
         <Plus className="size-4" /> Add Another Appliance
       </button>
 
-      <button
-        onClick={calculate}
-        className="flex items-center justify-center gap-2 w-full rounded-lg bg-primary text-white px-6 py-3 font-semibold hover:bg-secondary transition-colors"
-      >
+      <Button onClick={calculate} size="full">
         <Calculator className="size-4" />
         Calculate Total Load
-      </button>
+      </Button>
 
       {result && (
         <div className="rounded-xl border border-border-light bg-background-alt p-6 space-y-3">

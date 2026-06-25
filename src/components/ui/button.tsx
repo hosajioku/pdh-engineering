@@ -2,7 +2,7 @@
 
 import type { ButtonVariant, ButtonSize } from '@/types/common'
 import { cn } from '@/lib/utils'
-import { forwardRef } from 'react'
+import { forwardRef, cloneElement, isValidElement, type ReactElement } from 'react'
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
@@ -43,21 +43,30 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       className,
       children,
       disabled,
+      asChild,
       ...props
     },
     ref,
   ) => {
+    const classes = cn(
+      'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+      'disabled:opacity-50 disabled:cursor-not-allowed',
+      variantStyles[variant],
+      sizeStyles[size],
+      className,
+    )
+
+    if (asChild && isValidElement(children)) {
+      return cloneElement(children as ReactElement<{ className?: string }>, {
+        className: cn(classes, (children as ReactElement<{ className?: string }>).props.className),
+      })
+    }
+
     return (
       <button
         ref={ref}
         disabled={disabled}
-        className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
-          'disabled:opacity-50 disabled:cursor-not-allowed',
-          variantStyles[variant],
-          sizeStyles[size],
-          className,
-        )}
+        className={classes}
         {...props}
       >
         {icon && <span className="size-4 shrink-0">{icon}</span>}

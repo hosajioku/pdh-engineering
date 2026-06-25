@@ -7,6 +7,14 @@ import { QuoteForm } from '@/components/forms/quote-form'
 export const metadata: Metadata = {
   title: 'Request a Quote',
   description: 'Request a free quotation for engineering services — solar, electrical, CCTV, fire alarm, and more. Get a customized quote within 24 hours.',
+  openGraph: {
+    title: 'Request a Quote | PDH Engineering Limited',
+    description: 'Request a free quotation for engineering services — solar, electrical, CCTV, fire alarm, and more. Get a customized quote within 24 hours.',
+  },
+  twitter: {
+    title: 'Request a Quote | PDH Engineering Limited',
+    description: 'Request a free quotation for engineering services — solar, electrical, CCTV, fire alarm, and more. Get a customized quote within 24 hours.',
+  },
 }
 
 export default function RequestQuotePage() {

@@ -1,21 +1,14 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useActionState } from 'react'
 import { Mail, Send } from 'lucide-react'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
+import { submitNewsletter } from '@/lib/actions'
+import type { FormState } from '@/lib/actions'
 
 export function Newsletter() {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault()
-    if (email) {
-      setSubmitted(true)
-      setEmail('')
-    }
-  }
+  const [state, formAction, isPending] = useActionState<FormState, FormData>(submitNewsletter, null)
 
   return (
     <section className="border-t border-border-light bg-background-alt">
@@ -33,7 +26,7 @@ export function Newsletter() {
             and exclusive offers from PDH Engineering.
           </p>
 
-          {submitted ? (
+          {state?.success ? (
             <div className="rounded-xl border border-success/30 bg-success/5 p-6">
               <p className="font-semibold text-success">Thank you for subscribing!</p>
               <p className="text-sm text-text-secondary mt-1">
@@ -42,7 +35,7 @@ export function Newsletter() {
             </div>
           ) : (
             <form
-              onSubmit={handleSubmit}
+              action={formAction}
               className="flex flex-col sm:flex-row items-center gap-3 max-w-lg mx-auto"
             >
               <label htmlFor="newsletter-email" className="sr-only">
@@ -50,18 +43,21 @@ export function Newsletter() {
               </label>
               <input
                 id="newsletter-email"
+                name="email"
                 type="email"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
                 className="w-full flex-1 rounded-lg border border-border-medium bg-white px-4 py-3 text-body text-text-primary placeholder:text-text-secondary/50 focus-visible:outline-2 focus-visible:outline-primary transition-colors"
               />
-              <Button type="submit" size="default">
-                Subscribe
+              <Button type="submit" disabled={isPending} size="default">
                 <Send className="size-4" />
+                {isPending ? 'Subscribing...' : 'Subscribe'}
               </Button>
             </form>
+          )}
+
+          {state?.success === false && state.error && (
+            <p className="mt-3 text-caption text-error">{state.error}</p>
           )}
 
           <p className="mt-4 text-caption text-text-secondary">

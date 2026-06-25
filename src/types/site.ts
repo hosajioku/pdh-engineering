@@ -17,6 +17,8 @@ export interface SiteConfig {
   social: {
     facebook: string
     linkedin?: string
+    instagram?: string
+    youtube?: string
   }
   hours: string
   founded: number

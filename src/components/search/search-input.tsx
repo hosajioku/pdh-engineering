@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import { Search, X } from 'lucide-react'
 
@@ -8,7 +8,13 @@ export function SearchInput() {
   const [query, setQuery] = useState('')
   const [isOpen, setIsOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
   const router = useRouter()
+
+  const close = useCallback(() => {
+    setIsOpen(false)
+    setQuery('')
+  }, [])
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -16,12 +22,54 @@ export function SearchInput() {
     }
   }, [isOpen])
 
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, close])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const previouslyFocused = document.activeElement as HTMLElement
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !overlayRef.current) return
+
+      const focusable = overlayRef.current.querySelectorAll<HTMLElement>(
+        'input, button, [tabindex]:not([tabindex="-1"])',
+      )
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last?.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first?.focus()
+      }
+    }
+
+    document.addEventListener('keydown', handleTab)
+    return () => {
+      document.removeEventListener('keydown', handleTab)
+      previouslyFocused?.focus()
+    }
+  }, [isOpen, close])
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (query.trim()) {
       router.push(`/search?q=${encodeURIComponent(query.trim())}`)
-      setIsOpen(false)
-      setQuery('')
+      close()
     }
   }
 
@@ -36,7 +84,13 @@ export function SearchInput() {
       </button>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] bg-black/50 backdrop-blur-sm">
+        <div
+          ref={overlayRef}
+          className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh] bg-black/50 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Search"
+        >
           <div className="w-full max-w-xl mx-4">
             <form onSubmit={handleSubmit} className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-text-secondary" />
@@ -50,7 +104,7 @@ export function SearchInput() {
               />
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                onClick={close}
                 className="absolute right-4 top-1/2 -translate-y-1/2 p-1 rounded-lg hover:bg-background-alt transition-colors"
                 aria-label="Close search"
               >

@@ -128,15 +128,10 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
         </nav>
 
         <div className="border-t border-white/10 p-4 space-y-4">
-          <a
-            href={siteConfig.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 px-3 py-3 rounded-lg bg-white/10 text-sm hover:bg-white/15 transition-colors"
-          >
+          <div className="flex items-center gap-3 px-3 py-3 rounded-lg bg-white/10 text-sm text-white/60">
             <Download className="size-4" />
-            Download Company Profile
-          </a>
+            Download Company Profile — Coming Soon
+          </div>
 
           <div className="space-y-2 text-sm text-white/80">
             <a

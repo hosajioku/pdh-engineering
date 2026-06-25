@@ -10,6 +10,16 @@ export const metadata: Metadata = {
   title: 'Products',
   description:
     'Browse our product catalog — solar panels, inverters, UPS systems, batteries, CCTV equipment, fire alarm devices, access control, and electrical components.',
+  openGraph: {
+    title: 'Products | PDH Engineering Limited',
+    description:
+      'Browse our product catalog — solar panels, inverters, UPS systems, batteries, CCTV equipment, fire alarm devices, access control, and electrical components.',
+  },
+  twitter: {
+    title: 'Products | PDH Engineering Limited',
+    description:
+      'Browse our product catalog — solar panels, inverters, UPS systems, batteries, CCTV equipment, fire alarm devices, access control, and electrical components.',
+  },
 }
 
 export default function ProductsPage() {

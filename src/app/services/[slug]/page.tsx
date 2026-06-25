@@ -29,6 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: service.title,
     description: service.shortDescription,
+    openGraph: {
+      title: `${service.title} | PDH Engineering Limited`,
+      description: service.shortDescription,
+    },
+    twitter: {
+      title: `${service.title} | PDH Engineering Limited`,
+      description: service.shortDescription,
+    },
   }
 }
 

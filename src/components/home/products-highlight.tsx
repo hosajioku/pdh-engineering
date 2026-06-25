@@ -14,25 +14,25 @@ const productCategories = [
   {
     title: 'Solar Panels & Accessories',
     description: 'High-efficiency monocrystalline and polycrystalline solar panels from leading global manufacturers.',
-    href: '/products/solar-panels',
+    href: '/products',
     icon: <Package className="size-6" />,
   },
   {
     title: 'Inverters & Batteries',
     description: 'Premium inverters, lithium-ion and tubular batteries for reliable off-grid and hybrid power systems.',
-    href: '/products/inverters-batteries',
+    href: '/products',
     icon: <BatteryCharging className="size-6" />,
   },
   {
     title: 'UPS Systems',
     description: 'Online, line-interactive, and modular UPS systems for mission-critical applications of all scales.',
-    href: '/products/ups-systems',
+    href: '/products',
     icon: <Zap className="size-6" />,
   },
   {
     title: 'Switchgear & Distribution',
     description: 'LV and MV switchgear, distribution boards, MCCs, and control panels from Schneider Electric.',
-    href: '/products/switchgear',
+    href: '/products',
     icon: <Cable className="size-6" />,
   },
 ]

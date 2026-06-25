@@ -7,6 +7,14 @@ import { SearchResults } from '@/components/search/search-results'
 export const metadata: Metadata = {
   title: 'Search',
   description: 'Search PDH Engineering for services, projects, products, and company information.',
+  openGraph: {
+    title: 'Search | PDH Engineering Limited',
+    description: 'Search PDH Engineering for services, projects, products, and company information.',
+  },
+  twitter: {
+    title: 'Search | PDH Engineering Limited',
+    description: 'Search PDH Engineering for services, projects, products, and company information.',
+  },
 }
 
 interface Props {

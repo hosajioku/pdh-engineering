@@ -5,11 +5,20 @@ import { Section } from '@/components/ui/section'
 import { Container } from '@/components/ui/container'
 import { ContactForm } from '@/components/forms/contact-form'
 import { Button } from '@/components/ui/button'
+import { MapPlaceholder } from '@/components/ui/map-placeholder'
 import { siteConfig } from '@/constants/site'
 
 export const metadata: Metadata = {
   title: 'Contact Us',
   description: 'Get in touch with PDH Engineering. Call, email, or visit our office in Lagos. We are ready to discuss your engineering needs.',
+  openGraph: {
+    title: 'Contact Us | PDH Engineering Limited',
+    description: 'Get in touch with PDH Engineering. Call, email, or visit our office in Lagos. We are ready to discuss your engineering needs.',
+  },
+  twitter: {
+    title: 'Contact Us | PDH Engineering Limited',
+    description: 'Get in touch with PDH Engineering. Call, email, or visit our office in Lagos. We are ready to discuss your engineering needs.',
+  },
 }
 
 interface ContactLine {
@@ -114,14 +123,8 @@ export default function ContactPage() {
                 </Button>
               </div>
 
-              <div className="mt-8 rounded-xl border border-border-light overflow-hidden">
-                <div className="bg-gradient-to-br from-primary/5 to-secondary/5 h-64 flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="size-10 mx-auto mb-3 text-primary/40" />
-                    <p className="text-body font-medium text-text-primary">{siteConfig.address.full}</p>
-                    <p className="text-caption text-text-secondary mt-1">Map placeholder — embed Google Maps here</p>
-                  </div>
-                </div>
+              <div className="mt-8 rounded-xl border border-border-light overflow-hidden h-64">
+                <MapPlaceholder />
               </div>
             </div>
           </div>
