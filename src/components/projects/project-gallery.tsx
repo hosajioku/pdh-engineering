@@ -32,7 +32,6 @@ export function ProjectGallery({ project }: { project: ProjectPageData }) {
                 <p className="text-caption font-medium text-text-secondary">
                   Project Image {i + 1}
                 </p>
-                <p className="text-caption text-text-secondary/50">Placeholder</p>
               </div>
             </div>
           ))}

@@ -74,12 +74,18 @@ export function Header() {
 
             <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
               {mainNavItems.map((item) => (
-                <div
-                  key={item.href}
-                  className="relative"
-                  onMouseEnter={() => item.children && setOpenDropdown(item.href)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
+                  <div
+                    key={item.href}
+                    className="relative"
+                    onMouseEnter={() => item.children && setOpenDropdown(item.href)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                    onFocus={() => item.children && setOpenDropdown(item.href)}
+                    onBlur={(e) => {
+                      if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                        setOpenDropdown(null)
+                      }
+                    }}
+                  >
                   <Link
                     href={item.href}
                     className={cn(

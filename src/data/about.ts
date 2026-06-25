@@ -122,16 +122,6 @@ export const leadershipTeam: LeadershipMember[] = [
     role: 'Managing Director',
     bio: 'Founder and visionary leader with over 18 years of experience in electrical engineering, renewable energy, and infrastructure project management.',
   },
-  {
-    name: 'Engr. [Name — placeholder]',
-    role: 'Technical Director',
-    bio: 'Leads the technical team with deep expertise in UPS systems, data centre power, and Schneider Electric solutions.',
-  },
-  {
-    name: '[Name — placeholder]',
-    role: 'Operations Manager',
-    bio: 'Oversees project delivery, logistics, and service operations to ensure timely and quality execution across all engagements.',
-  },
 ]
 
 export const certifications: Certification[] = [

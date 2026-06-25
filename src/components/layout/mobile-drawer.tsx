@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { X, ChevronDown, Download, Phone, Mail } from 'lucide-react'
@@ -17,6 +17,7 @@ interface MobileDrawerProps {
 export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set())
   const pathname = usePathname()
+  const drawerRef = useRef<HTMLDivElement>(null)
 
   const toggleExpanded = (href: string) => {
     setExpandedItems((prev) => {
@@ -32,6 +33,43 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
     return pathname.startsWith(href)
   }
 
+  useEffect(() => {
+    if (!isOpen) return
+
+    const previouslyFocused = document.activeElement as HTMLElement
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a, button, input, [tabindex]:not([tabindex="-1"])',
+        )
+        if (focusable.length === 0) return
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previouslyFocused?.focus()
+    }
+  }, [isOpen, onClose])
+
   return (
     <>
       {isOpen && (
@@ -43,6 +81,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
       )}
 
       <div
+        ref={drawerRef}
         className={cn(
           'fixed top-0 left-0 bottom-0 w-[300px] max-w-[85vw] z-50 bg-primary text-white',
           'transform transition-transform duration-300 ease-in-out lg:hidden',
@@ -84,6 +123,7 @@ export function MobileDrawer({ isOpen, onClose }: MobileDrawerProps) {
                       'text-base font-medium hover:bg-white/10',
                       isActive(item.href) && 'bg-white/10',
                     )}
+                    aria-expanded={expandedItems.has(item.href)}
                   >
                     {item.label}
                     <ChevronDown
