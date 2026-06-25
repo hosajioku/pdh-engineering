@@ -1,45 +1,21 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
-import { ArrowLeft, Search, FileText } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
-
-export const metadata: Metadata = {
-  title: 'Page Not Found',
-}
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4">
-      <Container narrow>
-        <div className="text-center">
-          <p className="text-display-l font-bold text-primary/20 mb-4">404</p>
-          <h1 className="text-h1 md:text-display-l mb-4">Page Not Found</h1>
-          <p className="text-body-large text-text-secondary mb-8 max-w-md mx-auto">
-            The page you&apos;re looking for doesn&apos;t exist or has been moved.
-            Let us help you find what you need.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button asChild>
-              <Link href="/">
-                <ArrowLeft className="size-4" />
-                Return Home
-              </Link>
-            </Button>
-            <Button variant="secondary" asChild>
-              <Link href="/search">
-                <Search className="size-4" />
-                Search Site
-              </Link>
-            </Button>
-            <Button variant="whatsapp" asChild>
-              <Link href="/request-quote">
-                <FileText className="size-4" />
-                Request a Quote
-              </Link>
-            </Button>
-          </div>
-        </div>
+    <div className="min-h-[70vh] flex items-center justify-center">
+      <Container className="text-center">
+        <h1 className="text-display-xxl text-primary font-bold">404</h1>
+        <h2 className="text-h2 mt-4">Page Not Found</h2>
+        <p className="text-body text-text-secondary mt-3 max-w-md mx-auto">
+          The page you're looking for doesn't exist or has been moved.
+        </p>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 mt-8 rounded-lg bg-primary px-6 py-3 text-body text-white font-medium hover:bg-primary-light transition-colors"
+        >
+          Back to Home
+        </Link>
       </Container>
     </div>
   )

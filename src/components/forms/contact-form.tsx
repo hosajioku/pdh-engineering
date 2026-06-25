@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import { useActionState } from 'react'
 import { Send } from 'lucide-react'
 import { submitContact } from '@/lib/actions'
@@ -7,8 +8,10 @@ import type { FormState } from '@/lib/actions'
 import { SuccessState } from '@/components/forms/success-state'
 import { ErrorState } from '@/components/forms/error-state'
 import { LoadingButton } from '@/components/forms/loading-button'
+import { TurnstileWidget } from '@/components/forms/turnstile-widget'
 
 export function ContactForm() {
+  const [turnstileToken, setTurnstileToken] = useState('')
   const [state, formAction, isPending] = useActionState<FormState, FormData>(submitContact, null)
 
   if (state?.success) {
@@ -104,6 +107,9 @@ export function ContactForm() {
           placeholder="How can we help you?"
         />
       </div>
+
+      <TurnstileWidget onToken={setTurnstileToken} />
+      <input type="hidden" name="turnstileToken" value={turnstileToken} />
 
       <LoadingButton type="submit" isLoading={isPending} size="lg">
         <Send className="size-4" />

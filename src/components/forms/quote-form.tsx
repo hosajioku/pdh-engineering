@@ -7,6 +7,7 @@ import type { FormState } from '@/lib/actions'
 import { SuccessState } from '@/components/forms/success-state'
 import { ErrorState } from '@/components/forms/error-state'
 import { LoadingButton } from '@/components/forms/loading-button'
+import { TurnstileWidget } from '@/components/forms/turnstile-widget'
 
 const serviceOptions = [
   'Electrical Engineering',
@@ -42,6 +43,7 @@ const timelineOptions = [
 export function QuoteForm() {
   const [state, formAction, isPending] = useActionState<FormState, FormData>(submitQuote, null)
   const [fileName, setFileName] = useState<string | null>(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
 
   if (state?.success) {
     return (
@@ -180,6 +182,9 @@ export function QuoteForm() {
           <option value="whatsapp">WhatsApp</option>
         </select>
       </div>
+
+      <TurnstileWidget onToken={setTurnstileToken} />
+      <input type="hidden" name="turnstileToken" value={turnstileToken} />
 
       <LoadingButton type="submit" isLoading={isPending} size="lg">
         <Send className="size-4" />

@@ -10,9 +10,26 @@ import type { ServicePageData } from '@/data/service-pages'
 export function ServiceFAQ({ service }: { service: ServicePageData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  }
+
   return (
     <Section id="faq">
       <Container>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
         <div className="text-center mb-12">
           <p className="text-caption font-semibold text-primary uppercase tracking-wider mb-3">
             Got Questions?
