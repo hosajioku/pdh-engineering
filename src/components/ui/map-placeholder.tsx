@@ -1,13 +1,8 @@
 import { MapPin, ExternalLink } from 'lucide-react'
 import { siteConfig } from '@/constants/site'
 
-interface MapPlaceholderProps {
-  latitude?: number
-  longitude?: number
-  zoom?: number
-}
-
-export function MapPlaceholder({ latitude, longitude }: MapPlaceholderProps) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function MapPlaceholder(_props: Record<string, unknown>) {
   const address = siteConfig.address
   const query = encodeURIComponent(address.full)
   const mapsUrl = `https://www.google.com/maps/search/${query}`

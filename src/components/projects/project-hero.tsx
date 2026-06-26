@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ProjectPageData } from '@/data/project-pages'
 
 export function ProjectHero({ project }: { project: ProjectPageData }) {
@@ -16,9 +17,9 @@ export function ProjectHero({ project }: { project: ProjectPageData }) {
       <div className="container-max py-16 md:py-24">
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex items-center gap-2 text-sm text-text-light/70">
-            <li><a href="/" className="hover:text-accent transition-colors">Home</a></li>
+            <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
             <li><span className="mx-1">/</span></li>
-            <li><a href="/projects" className="hover:text-accent transition-colors">Projects</a></li>
+            <li><Link href="/projects" className="hover:text-accent transition-colors">Projects</Link></li>
             <li><span className="mx-1">/</span></li>
             <li className="text-text-light" aria-current="page">{project.title}</li>
           </ol>

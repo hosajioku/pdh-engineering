@@ -10,7 +10,6 @@ import { SearchInput } from '@/components/search/search-input'
 import { mainNavItems } from '@/data/navigation'
 import { siteConfig } from '@/constants/site'
 import { MobileDrawer } from './mobile-drawer'
-import type { NavItem } from '@/types/navigation'
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -25,8 +24,11 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    setOpenDropdown(null)
-    setIsMobileOpen(false)
+    const id = requestAnimationFrame(() => {
+      setOpenDropdown(null)
+      setIsMobileOpen(false)
+    })
+    return () => cancelAnimationFrame(id)
   }, [pathname])
 
   const isActive = (href: string) => {

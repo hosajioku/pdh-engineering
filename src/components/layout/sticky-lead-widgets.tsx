@@ -1,5 +1,3 @@
-'use client'
-
 import { MessageCircle, Phone, FileText, AlertTriangle } from 'lucide-react'
 import { siteConfig } from '@/constants/site'
 
@@ -33,9 +31,9 @@ export function StickyLeadWidgets() {
       </a>
 
       <a
-        href="/emergency-support"
+        href={`tel:${siteConfig.phone}`}
         className="flex items-center justify-center size-12 rounded-full bg-error text-white shadow-lg hover:brightness-110 transition-all hover:scale-105"
-        aria-label="Emergency support"
+        aria-label="Emergency call"
       >
         <AlertTriangle className="size-5" />
       </a>

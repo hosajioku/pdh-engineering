@@ -115,6 +115,12 @@ export function ContactForm() {
         <Send className="size-4" />
         Send Message
       </LoadingButton>
+      <p className="text-caption text-text-secondary text-center">
+        By submitting, you agree to our{' '}
+        <a href="/privacy-policy" className="text-primary underline hover:no-underline">
+          Privacy Policy
+        </a>.
+      </p>
     </form>
   )
 }

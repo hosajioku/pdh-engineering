@@ -1,14 +1,18 @@
 export async function verifyTurnstileToken(token: string | undefined): Promise<boolean> {
   if (!token) {
-    console.log('[turnstile] No token provided — skipping verification')
-    return true
+    if (process.env.NODE_ENV !== 'production') {
+      console.log('[turnstile] No token provided')
+    }
+    return false
   }
 
   const secretKey = process.env.TURNSTILE_SECRET_KEY
 
   if (!secretKey) {
-    console.log('[turnstile] TURNSTILE_SECRET_KEY not set — skipping verification')
-    return true
+    if (process.env.NODE_ENV !== 'production') {
+      console.log('[turnstile] TURNSTILE_SECRET_KEY not set')
+    }
+    return false
   }
 
   try {
@@ -24,7 +28,9 @@ export async function verifyTurnstileToken(token: string | undefined): Promise<b
     const data = await res.json()
     return data.success === true
   } catch (err) {
-    console.error('[turnstile] Verification error:', err)
-    return true
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('[turnstile] Verification error:', err)
+    }
+    return false
   }
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import {
   Cable,
   Sun,
@@ -38,13 +39,13 @@ export function ServiceHero({ service }: { service: ServicePageData }) {
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex items-center gap-2 text-sm text-text-light/70">
             <li>
-              <a href="/" className="hover:text-accent transition-colors">Home</a>
+              <Link href="/" className="hover:text-accent transition-colors">Home</Link>
             </li>
             <li>
               <span className="mx-1">/</span>
             </li>
             <li>
-              <a href="/services" className="hover:text-accent transition-colors">Services</a>
+              <Link href="/services" className="hover:text-accent transition-colors">Services</Link>
             </li>
             <li>
               <span className="mx-1">/</span>

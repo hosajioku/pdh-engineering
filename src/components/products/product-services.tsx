@@ -2,7 +2,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Section } from '@/components/ui/section'
 import { Container } from '@/components/ui/container'
+import { servicePages } from '@/data/service-pages'
 import type { Product } from '@/types/products'
+
+const serviceSlugs = new Set(servicePages.map((s) => s.slug))
 
 export function ProductServices({ product }: { product: Product }) {
   return (
@@ -21,6 +24,7 @@ export function ProductServices({ product }: { product: Product }) {
         <div className="flex flex-wrap justify-center gap-3">
           {product.compatibleServices.map((service, i) => {
             const slug = service.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+            if (!serviceSlugs.has(slug)) return null
             return (
               <Link
                 key={i}

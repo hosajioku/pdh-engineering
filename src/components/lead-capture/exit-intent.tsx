@@ -1,12 +1,12 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { X, MessageCircle, ArrowRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
 
 export function ExitIntent() {
   const [show, setShow] = useState(false)
+  const overlayRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let timeout: ReturnType<typeof setTimeout>
@@ -24,10 +24,59 @@ export function ExitIntent() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!show) return
+
+    const previouslyFocused = document.activeElement as HTMLElement
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShow(false)
+        return
+      }
+
+      if (e.key === 'Tab' && overlayRef.current) {
+        const focusable = overlayRef.current.querySelectorAll<HTMLElement>(
+          'a, button, [tabindex]:not([tabindex="-1"])',
+        )
+        if (focusable.length === 0) return
+
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last?.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first?.focus()
+        }
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+
+    const timer = setTimeout(() => {
+      overlayRef.current?.querySelector<HTMLElement>('a, button')?.focus()
+    }, 50)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      clearTimeout(timer)
+      previouslyFocused?.focus()
+    }
+  }, [show])
+
   if (!show) return null
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div
+      ref={overlayRef}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Before you go"
+    >
       <div className="relative w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
         <button
           onClick={() => setShow(false)}

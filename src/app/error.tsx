@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import Link from 'next/link'
 import { AlertTriangle, RefreshCw, ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
@@ -33,10 +34,10 @@ export default function Error({ error, reset }: ErrorProps) {
               Try Again
             </Button>
             <Button variant="secondary" asChild>
-              <a href="/">
+              <Link href="/">
                 <ArrowLeft className="size-4" />
                 Return Home
-              </a>
+              </Link>
             </Button>
           </div>
         </div>

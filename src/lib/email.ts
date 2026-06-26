@@ -11,9 +11,10 @@ export async function sendEmail({ to, subject, html, replyTo }: SendEmailParams)
   const apiKey = process.env.RESEND_API_KEY
 
   if (!apiKey) {
-    console.log('[email] RESEND_API_KEY not set. Skipping email send.')
-    console.log('[email] Would have sent:', { to, subject, replyTo })
-    return { success: true, placeholder: true }
+    if (process.env.NODE_ENV !== 'production') {
+      console.log('[email] RESEND_API_KEY not set. Would have sent:', { to, subject, replyTo })
+    }
+    return { success: false, error: 'Email service not configured' }
   }
 
   try {
@@ -29,13 +30,17 @@ export async function sendEmail({ to, subject, html, replyTo }: SendEmailParams)
     })
 
     if (error) {
-      console.error('[email] Send failed:', error)
+      if (process.env.NODE_ENV !== 'production') {
+        console.error('[email] Send failed:', error)
+      }
       return { success: false, error: error.message }
     }
 
     return { success: true, data }
   } catch (err) {
-    console.error('[email] Send error:', err)
+    if (process.env.NODE_ENV !== 'production') {
+      console.error('[email] Send error:', err)
+    }
     return { success: false, error: err instanceof Error ? err.message : 'Unknown email error' }
   }
 }

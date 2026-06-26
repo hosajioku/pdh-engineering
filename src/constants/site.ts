@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
     full: 'No. 6 Residence Road, Gbagada Phase 2 Estate, Gbagada, Lagos State, Nigeria',
   },
   social: {
-    facebook: 'https://www.facebook.com/share/1Gt7qGAqiS/',
+    facebook: 'https://web.facebook.com/people/PDH-Engineering-Limited/100077688597548/',
     linkedin: 'https://www.linkedin.com/company/pdh-engineering-limited',
   },
   hours: 'Mon – Sat: 8:00 AM – 6:00 PM',

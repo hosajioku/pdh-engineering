@@ -9,7 +9,7 @@ export function ProductApplications({ product }: { product: Product }) {
       <Container>
         <div className="text-center mb-12">
           <p className="text-caption font-semibold text-primary uppercase tracking-wider mb-3">
-            Where It's Used
+            Where It&apos;s Used
           </p>
           <h2 className="text-h1 md:text-display-l">Applications & Use Cases</h2>
         </div>

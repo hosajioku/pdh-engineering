@@ -7,7 +7,6 @@ import { X, ChevronDown, Download, Phone, Mail } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { mainNavItems } from '@/data/navigation'
 import { siteConfig } from '@/constants/site'
-import type { NavItem } from '@/types/navigation'
 
 interface MobileDrawerProps {
   isOpen: boolean

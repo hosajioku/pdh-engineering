@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { MobileBottomBar } from '@/components/layout/mobile-bottom-bar'
 import { StickyLeadWidgets } from '@/components/layout/sticky-lead-widgets'
+import { CookieConsent } from '@/components/ui/cookie-consent'
 import { siteConfig } from '@/constants/site'
 
 const manrope = Manrope({
@@ -52,9 +53,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://pdhengineeringlimited.com',
-  },
 }
 
 export const viewport: Viewport = {
@@ -85,7 +83,6 @@ export default function RootLayout({
           name="format-detection"
           content="telephone=yes, address=yes, email=yes"
         />
-        <link rel="canonical" href="https://pdhengineeringlimited.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       </head>
@@ -131,6 +128,7 @@ export default function RootLayout({
         <Header />
         <main id="main-content" className="flex-1">{children}</main>
         <Footer />
+        <CookieConsent />
         <MobileBottomBar />
         <StickyLeadWidgets />
       </body>

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Package } from 'lucide-react'
 import type { Product } from '@/types/products'
 
@@ -17,11 +18,11 @@ export function ProductHero({ product }: { product: Product }) {
       <div className="container-max py-16 md:py-24">
         <nav aria-label="Breadcrumb" className="mb-6">
           <ol className="flex items-center gap-2 text-sm text-text-light/70">
-            <li><a href="/" className="hover:text-accent transition-colors">Home</a></li>
+            <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
             <li><span className="mx-1">/</span></li>
-            <li><a href="/products" className="hover:text-accent transition-colors">Products</a></li>
+            <li><Link href="/products" className="hover:text-accent transition-colors">Products</Link></li>
             <li><span className="mx-1">/</span></li>
-            <li><a href={`/products?category=${product.categorySlug}`} className="hover:text-accent transition-colors">{product.category}</a></li>
+            <li><span className="text-text-light/50">{product.category}</span></li>
             <li><span className="mx-1">/</span></li>
             <li className="text-text-light" aria-current="page">{product.title}</li>
           </ol>
